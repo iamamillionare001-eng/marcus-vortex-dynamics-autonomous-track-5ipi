@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX DYNAMICS — Autonomous Track & Aero Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scene"></div>
+
+  <nav class="nav">
+    <span class="nav-logo">VORTEX<span class="accent">DYN</span></span>
+    <div class="nav-links">
+      <a href="#telemetry">Telemetry</a>
+      <a href="#aero-lab">Aero Lab</a>
+      <a href="#powertrain">Powertrain</a>
+      <a href="#reserve" class="nav-cta">Reserve</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>VORTEX DYNAMICS</h1>
+      <p class="hero-sub">Autonomous Track &amp; Aero Engineering</p>
+      <div class="mode-controls">
+        <button class="mode-btn active" data-mode="downforce">Downforce Track</button>
+        <button class="mode-btn" data-mode="drag">Drag-Reduction</button>
+        <button class="mode-btn" data-mode="thermal">Night Thermal</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="telemetry" class="section">
+    <h2 class="section-title">Engineering Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-card" data-spec="chassis">
+        <svg viewBox="0 0 600 400" class="cad-svg"><rect x="50" y="120" width="500" height="160" rx="20" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><path d="M100 200 L200 140 L400 140 L500 200" fill="none" stroke="var(--cyan)" stroke-width="1"/><circle cx="180" cy="280" r="40" fill="none" stroke="var(--silver)" stroke-width="1.5"/><circle cx="420" cy="280" r="40" fill="none" stroke="var(--silver)" stroke-width="1.5"/><line x1="50" y1="200" x2="550" y2="200" stroke="var(--cyan)" stroke-width="0.5" stroke-dasharray="8 4"/><text x="300" y="370" text-anchor="middle" fill="var(--silver)" font-size="12" font-family="JetBrains Mono">CHASSIS ELEVATION — TITANIUM MONOCOQUE</text></svg>
+        <h3>Chassis</h3>
+        <p>Ti-6Al-4V monocoque · 284 kg dry</p>
+      </div>
+      <div class="spec-card" data-spec="aero">
+        <svg viewBox="0 0 600 400" class="cad-svg"><path d="M80 200 Q300 80 520 200" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><path d="M80 200 Q300 320 520 200" fill="none" stroke="var(--crimson)" stroke-width="1"/><line x1="80" y1="200" x2="520" y2="200" stroke="var(--silver)" stroke-width="0.5" stroke-dasharray="4 4"/><path d="M480 160 L520 200 L480 240" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><text x="300" y="370" text-anchor="middle" fill="var(--silver)" font-size="12" font-family="JetBrains Mono">AERO PROFILE — ACTIVE DRS WING</text></svg>
+        <h3>Aerodynamics</h3>
+        <p>1,840 kg downforce @ 320 km/h</p>
+      </div>
+      <div class="spec-card" data-spec="power">
+        <svg viewBox="0 0 600 400" class="cad-svg"><circle cx="300" cy="200" r="100" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><circle cx="300" cy="200" r="60" fill="none" stroke="var(--silver)" stroke-width="1"/><circle cx="300" cy="200" r="20" fill="none" stroke="var(--crimson)" stroke-width="1.5"/><line x1="300" y1="100" x2="300" y2="300" stroke="var(--silver)" stroke-width="0.5"/><line x1="200" y1="200" x2="400" y2="200" stroke="var(--silver)" stroke-width="0.5"/><text x="300" y="370" text-anchor="middle" fill="var(--silver)" font-size="12" font-family="JetBrains Mono">POWERTRAIN — QUAD AXIAL FLUX MOTOR</text></svg>
+        <h3>Powertrain</h3>
+        <p>1,420 hp · 2,200 Nm · 0-100 in 1.8s</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="aero-lab" class="section">
+    <h2 class="section-title">Top-Speed &amp; Downforce Calculator</h2>
+    <div class="calc-panel">
+      <div class="calc-row"><label>Speed (km/h)</label><input type="range" id="calc-speed" min="100" max="500" value="320"><span class="calc-val" id="speed-val">320</span></div>
+      <div class="calc-row"><label>Wing Angle (°)</label><input type="range" id="calc-wing" min="0" max="30" value="14"><span class="calc-val" id="wing-val">14</span></div>
+      <div class="calc-row"><label>Altitude (m)</label><input type="range" id="calc-alt" min="0" max="3000" value="0" step="50"><span class="calc-val" id="alt-val">0</span></div>
+      <div class="calc-results">
+        <div class="calc-stat"><span class="calc-num" id="res-downforce">1,840</span><span class="calc-unit">kg downforce</span></div>
+        <div class="calc-stat"><span class="calc-num" id="res-drag">412</span><span class="calc-unit">kg drag</span></div>
+        <div class="calc-stat"><span class="calc-num" id="res-vmax">487</span><span class="calc-unit">km/h v-max</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="powertrain" class="section">
+    <h2 class="section-title">Powertrain Architecture</h2>
+    <div class="power-grid">
+      <div class="power-card"><span class="power-num">1,420</span><span class="power-label">Horsepower</span></div>
+      <div class="power-card"><span class="power-num">2,200</span><span class="power-label">Nm Torque</span></div>
+      <div class="power-card"><span class="power-num">1.8s</span><span class="power-label">0–100 km/h</span></div>
+      <div class="power-card"><span class="power-num">487</span><span class="power-label">km/h V-Max</span></div>
+    </div>
+  </section>
+
+  <section id="reserve" class="section">
+    <h2 class="section-title">Private Track Allocation</h2>
+    <form id="booking-form" class="booking-form" novalidate>
+      <div class="form-row"><input type="text" id="f-name" placeholder="Full Name" required><span class="form-error" id="err-name"></span></div>
+      <div class="form-row"><input type="email" id="f-email" placeholder="Email Address" required><span class="form-error" id="err-email"></span></div>
+      <div class="form-row"><input type="text" id="f-track" placeholder="Preferred Track" required><span class="form-error" id="err-track"></span></div>
+      <div class="form-row"><textarea id="f-brief" placeholder="Engineering Briefing Notes" rows="3"></textarea></div>
+      <button type="submit" class="btn-submit">Request Allocation</button>
+      <p class="form-success hidden" id="form-success">✓ Allocation request received. Our engineering team will contact you within 24h.</p>
+    </form>
+  </section>
+
+  <div class="modal hidden" id="telemetry-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h3 id="modal-title">Telemetry</h3>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
